@@ -1,0 +1,108 @@
+const width = 960;
+const height = 500;
+
+const projection = d3.geoEqualEarth()
+  .fitSize([width, height], { type: "Sphere" });
+const path = d3.geoPath(projection);
+
+const svg = d3.select("#map")
+  .append("svg")
+  .attr("viewBox", [0, 0, width, height]);
+
+// zoom
+const g = svg.append("g");
+
+// button to resent zoom
+const resetButton = d3.select("#map").append("button").text("Reset zoom");
+d3.select("#map").append("div").text("Scroll to zoom, drag to move around, hover a dot for details.");
+
+// hover feature
+const tooltip = d3.select("body").append("div")
+  .style("position", "fixed")
+  .style("pointer-events", "none")
+  .style("background", "white")
+  .style("border", "1px solid #999")
+  .style("padding", "4px 8px")
+  .style("font-size", "13px")
+  .style("display", "none");
+
+Promise.all([
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json"),
+  d3.csv("ski-resorts.csv")
+]).then(([world, resorts]) => {
+
+  // clean
+  resorts.forEach(d => {
+    const match = d.location_coordinate.match(/'lat': '([-\d.]+)', 'long': '([-\d.]+)'/);
+    const [x, y] = projection([+match[2], +match[1]]);
+    d.x = x;
+    d.y = y;
+    d.elev = +d.elevation_top_m;
+  });
+
+  // set mono color scale
+    const color = d3.scaleLinear()
+     .domain([0, d3.max(resorts, d => d.elev)])
+     .range(["#bcd7ec", "#08306b"]);
+
+  // map template
+  g.append("path")
+    .attr("d", path({ type: "Sphere" }))
+    .attr("fill", "#e8f1f8")
+    .attr("stroke", "#999");
+
+  g.append("path")
+    .attr("d", path(topojson.feature(world, world.objects.land)))
+    .attr("fill", "#ccc");
+
+  // dot for each resort
+  const dots = g.append("g")
+    .selectAll("circle")
+    .data(resorts)
+    .join("circle")
+    .attr("cx", d => d.x)
+    .attr("cy", d => d.y)
+    .attr("r", 2.5)
+    .attr("fill", d => color(d.elev))
+    .on("mouseover", (event, d) => {
+      tooltip.style("display", "block")
+        .html(`<b>${d.name}</b><br>${d.location_country}<br>${d.elev} m`);
+    })
+    .on("mousemove", (event) => {
+      tooltip.style("left", event.clientX + 12 + "px")
+        .style("top", event.clientY + 12 + "px");
+    })
+    .on("mouseout", () => tooltip.style("display", "none"));
+
+  // legend
+  const maxElev = d3.max(resorts, d => d.elev);
+  const legendWidth = 200;
+
+  const gradient = svg.append("defs")
+    .append("linearGradient")
+    .attr("id", "legend-gradient");
+
+  gradient.append("stop").attr("offset", "0%").attr("stop-color", color(0));
+  gradient.append("stop").attr("offset", "100%").attr("stop-color", color(maxElev));
+
+  const legend = svg.append("g").attr("transform", `translate(20, ${height - 60})`);
+
+  legend.append("text").attr("y", -8).attr("font-size", 12).text("Top elevation (m)");
+
+  legend.append("rect")
+    .attr("width", legendWidth)
+    .attr("height", 12)
+    .attr("fill", "url(#legend-gradient)");
+
+  // zoom
+  const zoom = d3.zoom()
+    .scaleExtent([1, 12])
+    .translateExtent([[0, 0], [width, height]])
+    .on("zoom", (event) => {
+      g.attr("transform", event.transform);
+      dots.attr("r", 2.5 / event.transform.k);  // dots stay small when zoomed in
+    });
+
+  svg.call(zoom);
+  resetButton.on("click", () => svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity));
+});
