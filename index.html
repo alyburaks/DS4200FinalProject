@@ -4,9 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ski Resorts Around the World</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 <body>
 
@@ -27,10 +35,37 @@
       <div id="map"></div>
     </section>
 
+    <section>
+      <h2>Where the top 100 resorts are</h2>
+      <div id="region-chart"></div>
+      <script>vegaEmbed("#region-chart", "vis/region_chart.json");</script>
+      <p>Takeaway paragraph here.</p>
+    </section>
+
+    <section>
+      <h2>Snowfall at the top 15 resorts</h2>
+      <div id="snowfall-chart"></div>
+      <script>vegaEmbed("#snowfall-chart", "vis/snowfall_chart.json");</script>
+      <p>Takeaway paragraph here.</p>
+    </section>
+
+    <section>
+      <h2>Rating vs. number of slopes</h2>
+      <div id="rating-chart"></div>
+      <script>vegaEmbed("#rating-chart", "vis/rating_chart.json");</script>
+      <p>Takeaway paragraph here.</p>
+    </section>
+
+    <section>
+      <h2>Snowfall vs. elevation</h2>
+      <div id="scatter-chart"></div>
+      <script>vegaEmbed("#scatter-chart", "vis/scatter_chart.json");</script>
+      <p>Takeaway paragraph here.</p>
+    </section>
   </main>
 
   <footer>
-    <p>Made by your team names here</p>
+    <p>Made by Alyssa Buraks, Narayan Sajeev, and Zoe Jagelski</p>
   </footer>
 
   <script src="map.js"></script>

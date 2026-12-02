@@ -38,12 +38,16 @@ Promise.all([
     d.x = x;
     d.y = y;
     d.elev = +d.elevation_top_m;
+    d.rank = +d.rank;
   });
 
+  resorts.sort((a, b) => b.rank - a.rank);
+
   // set mono color scale
-    const color = d3.scaleLinear()
-     .domain([0, d3.max(resorts, d => d.elev)])
-     .range(["#bcd7ec", "#08306b"]);
+  const maxRank = d3.max(resorts, d => d.rank);
+  const color = d3.scaleLinear()
+    .domain([1, maxRank])
+    .range(["#08306b", "#bcd7ec"]);
 
   // map template
   g.append("path")
@@ -63,10 +67,10 @@ Promise.all([
     .attr("cx", d => d.x)
     .attr("cy", d => d.y)
     .attr("r", 2.5)
-    .attr("fill", d => color(d.elev))
+    .attr("fill", d => color(d.rank))
     .on("mouseover", (event, d) => {
       tooltip.style("display", "block")
-        .html(`<b>${d.name}</b><br>${d.location_country}<br>${d.elev} m`);
+        .html(`<b>#${d.rank} ${d.name}</b><br>${d.location_country}<br>${d.elev} m`);
     })
     .on("mousemove", (event) => {
       tooltip.style("left", event.clientX + 12 + "px")
@@ -75,24 +79,28 @@ Promise.all([
     .on("mouseout", () => tooltip.style("display", "none"));
 
   // legend
-  const maxElev = d3.max(resorts, d => d.elev);
   const legendWidth = 200;
 
   const gradient = svg.append("defs")
     .append("linearGradient")
     .attr("id", "legend-gradient");
 
-  gradient.append("stop").attr("offset", "0%").attr("stop-color", color(0));
-  gradient.append("stop").attr("offset", "100%").attr("stop-color", color(maxElev));
+  gradient.append("stop").attr("offset", "0%").attr("stop-color", color(1));
+  gradient.append("stop").attr("offset", "100%").attr("stop-color", color(maxRank));
 
   const legend = svg.append("g").attr("transform", `translate(20, ${height - 60})`);
 
-  legend.append("text").attr("y", -8).attr("font-size", 12).text("Top elevation (m)");
+  legend.append("text").attr("y", -8).attr("font-size", 12).text("World rank (1 = best)");
 
   legend.append("rect")
     .attr("width", legendWidth)
     .attr("height", 12)
     .attr("fill", "url(#legend-gradient)");
+
+  const legendScale = d3.scaleLinear().domain([1, maxRank]).range([0, legendWidth]);
+  legend.append("g")
+    .attr("transform", "translate(0, 12)")
+    .call(d3.axisBottom(legendScale).ticks(4));
 
   // zoom
   const zoom = d3.zoom()

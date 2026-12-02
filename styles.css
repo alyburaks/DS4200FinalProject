@@ -1,0 +1,82 @@
+body {
+  font-family: "DM Sans", Arial, sans-serif;
+  background-color: #eaf1f8;
+  color: #1c2530;
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1 {
+  margin: 56px 0 0;
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #1d3f6e;
+}
+
+header p {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+  color: #4f7a52;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #1d3f6e;
+}
+
+a {
+  color: #3b6fa8;
+}
+
+a:hover {
+  color: #8a5a3b;
+}
+
+section {
+  border-top: 3px solid #4f7a52;
+  padding-top: 28px;
+  margin: 40px 0 64px;
+}
+
+#map svg {
+  width: 100%;
+  height: auto;
+  background-color: white;
+}
+
+#map button {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 2px;
+  background-color: #1d3f6e;
+  color: white;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+#map button:hover {
+  background-color: #4f7a52;
+}
+
+#map > div {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #6b7480;
+}
+
+footer {
+  padding: 24px 0;
+  margin-top: 40px;
+  border-top: 3px solid #4f7a52;
+  font-size: 0.9rem;
+  color: #4f7a52;
+}
