@@ -19,14 +19,21 @@
 <body>
 
   <header>
-    <h1>Ski Resorts Around the World</h1>
+    <h1>Mapping the Mountains</h1>
     <p>DS4200 Final Project</p>
   </header>
 
   <main>
     <section>
       <h2>Introduction</h2>
-      <p>Write a short intro to your project here: what question you're exploring and where the data comes from.</p>
+      <p>In this project, our group examined ski resorts across the world to see what makes a resort rank higher than others. 
+        Our dataset covers 3,284 resorts across 13 countries, detailing their elevation, trail length, number of lifts, snowfall, 
+        and overall rating. This topic is relevant because people often hear only about major spots like Chamonix and Zermatt, 
+        while most resorts are smaller, regional ones. Skiing is also heavily shaped by mountain geography and snowfall, so 
+        comparing European locations with American or Japanese ones helps show how the industry varies worldwide. One important 
+        limitation is that the dataset does not include information on ticket or pass prices, so our analysis focused only on 
+        mountain characteristics and trails rather than cost.
+      </p>
     </section>
 
     <section>
@@ -37,22 +44,22 @@
 
     <section>
       <h2>Where the top 100 resorts are</h2>
-      <div id="region-chart"></div>
-      <script>vegaEmbed("#region-chart", "vis/region_chart.json");</script>
+      <div id="country_bars"></div>
+      <script>vegaEmbed("#country_bars", "vis/country_bars.json");</script>
       <p>Takeaway paragraph here.</p>
     </section>
 
     <section>
       <h2>Snowfall at the top 15 resorts</h2>
-      <div id="snowfall-chart"></div>
-      <script>vegaEmbed("#snowfall-chart", "vis/snowfall_chart.json");</script>
+      <div id="snowfall_chart"></div>
+      <script>vegaEmbed("#snowfall_chart", "vis/snowfall_chart.json");</script>
       <p>Takeaway paragraph here.</p>
     </section>
 
     <section>
       <h2>Rating vs. number of slopes</h2>
-      <div id="rating-chart"></div>
-      <script>vegaEmbed("#rating-chart", "vis/rating_chart.json");</script>
+      <div id="slopes_line"></div>
+      <script>vegaEmbed("#slopes_line", "vis/slopes_line.json");</script>
       <p>Takeaway paragraph here.</p>
     </section>
 
