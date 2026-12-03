@@ -1,8 +1,10 @@
 const width = 960;
 const height = 500;
 
+const titleSpace = 40;  // leaving room for title
+
 const projection = d3.geoEqualEarth()
-  .fitSize([width, height], { type: "Sphere" });
+  .fitExtent([[0, titleSpace], [width, height]], { type: "Sphere" });
 const path = d3.geoPath(projection);
 
 const svg = d3.select("#map")
@@ -11,6 +13,20 @@ const svg = d3.select("#map")
 
 // zoom
 const g = svg.append("g");
+
+// title stays even when zoomed in
+svg.append("rect")
+  .attr("width", width)
+  .attr("height", titleSpace)
+  .attr("fill", "white");
+
+svg.append("text")
+  .attr("x", 10)
+  .attr("y", 26)
+  .attr("font-size", 24)
+  .attr("font-weight", "bold")
+  .attr("fill", "#1d3f6e")
+  .text("Ski resorts around the world, colored by world rank");
 
 // button to resent zoom
 const resetButton = d3.select("#map").append("button").text("Reset zoom");

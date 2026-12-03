@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0"></script>
@@ -19,55 +19,88 @@
 <body>
 
   <header>
-    <h1>Ski Resorts Around the World <img src="images/mountain.png" alt="" class="title-mountain"></h1>
+  <div>
+    <h1>Mapping the Mountains</h1>
     <p>DS4200 Final Project</p>
-  </header>
+  </div>
+  <img src="images/mountain.png" alt="" class="title-mountain">
+</header>
 
   <main>
     <section>
       <h2>Introduction</h2>
-      <p>In this project, our group examined ski resorts across the world to see what makes a resort rank higher than others. 
-        Our dataset covers 3,284 resorts across 13 countries, detailing their elevation, trail length, number of lifts, snowfall, 
-        and overall rating. This topic is relevant because people often hear only about major spots like Chamonix and Zermatt, 
-        while most resorts are smaller, regional ones. Skiing is also heavily shaped by mountain geography and snowfall, so 
-        comparing European locations with American or Japanese ones helps show how the industry varies worldwide. One important 
-        limitation is that the dataset does not include information on ticket or pass prices, so our analysis focused only on 
+      <p>In this project, our group examined ski resorts across the world to see what makes a resort rank higher than others.
+        Our dataset covers 3,284 resorts across 13 countries, detailing their elevation, trail length, number of lifts, snowfall,
+        and overall rating. This topic is relevant because people often hear only about major spots like Chamonix and Zermatt,
+        while most resorts are smaller, regional ones. Skiing is also heavily shaped by mountain geography and snowfall, so
+        comparing European locations with American or Japanese ones helps show how the industry varies worldwide. One important
+        limitation is that the dataset does not include information on ticket or pass prices, so our analysis focused only on
         mountain characteristics and trails rather than cost.
       </p>
     </section>
 
     <section>
       <h2>Where are the ski resorts?</h2>
-      <p>Each dot is one of the 3,284 resorts in the dataset. Hover over a dot to see its name.</p>
       <div id="map"></div>
+      <p>This map shows where the ski resorts are located throughout the world, and the rank of each resort.
+        On the map, we can see where the resorts are clustered together. We can find four main clusters.
+        One main cluster is throughout the US and Canada, with the best-ranking resorts being mostly in the
+        Western US, and big clusters of high-ranking resorts throughout the Eastern US and Eastern Canada. The second
+        cluster we see is in Northern Europe, specifically in Norway, Sweden, and Finland. The majority of the
+        mountains throughout this area sit at a very high ranking. The third big cluster we find is in Central Europe,
+        or more specifically centered around the Alps. Most of this cluster is in Italy, Switzerland,
+        Germany, and Austria. This cluster has a large range of ranks, with the highest-ranking resorts clustered in the Alps.
+        The last cluster we find on this map is in Japan. Japan is a small cluster with lots of very highly ranked mountains.</p>
     </section>
 
     <section>
       <h2>Where the top 100 resorts are</h2>
       <div id="country_bars"></div>
       <script>vegaEmbed("#country_bars", "vis/country_bars.json");</script>
-      <p>Takeaway paragraph here.</p>
+      <p class="instructions">Hover over a bar to highlight a country and see how many top 100 resorts it has.</p>
+      <p>This stacked bar chart counts the top 100 ranked resorts by region and colors each bar by country. From the chart, the USA
+        has the most with 21, then Austria with 19, Switzerland and France with 16 each, and Italy with 12. Together, the Alpine
+        countries (Austria, Switzerland, France, Italy) account for 63 of the top 100, so Central Europe dominates the ranking.
+        North America adds 28 (USA 21, Canada 7). Japan has 4, and Norway, Sweden, Germany, Spain, and Andorra have 1 each. This
+        suggests that top-ranked resorts are concentrated in the Alps, though the chart counts resorts and doesn't explain why
+        they rank highly. The USA is the largest single country, so the dominance comes from the Alpine countries as a group,
+        not from any one of them.</p>
     </section>
 
     <section>
       <h2>Snowfall at the top 15 resorts</h2>
       <div id="snowfall_chart"></div>
       <script>vegaEmbed("#snowfall_chart", "vis/snowfall_chart.json");</script>
-      <p>Takeaway paragraph here.</p>
+      <p class="instructions">Hover over a bar to highlight it and see the resort's country, top elevation, and snowfall.</p>
+      <p>This bar chart shows annual snowfall in centimeters for the 15 highest-ranked resorts, ordered by world rank and colored by country.
+        Most of these resorts sit in the 400–700 cm range per year, with a median of 500 cm. Two of the resorts stand out from the rest.
+        The first is Palisades Tahoe with 1,194 cm, and the second is White Grizzly with 1,200 cm. These are the only two that get far
+        more snow than the rest, and they are ranked #11 and #13. This indicates that a top ranking doesn't depend solely on having
+        the most snow. Snowfall may still help with rankings, since the median for the top 15 is well above the dataset's median of 200 cm.</p>
     </section>
 
     <section>
       <h2>Rating vs. number of slopes</h2>
       <div id="slopes_line"></div>
       <script>vegaEmbed("#slopes_line", "vis/slopes_line.json");</script>
-      <p>Takeaway paragraph here.</p>
+      <p class="instructions">Click a country in the legend to highlight its line. Hover over a point to see the average rating and number of resorts.</p>
+      <p>This line chart shows the average resort rating for groups of resorts by number of slopes, with one line representing each country.
+        In nearly every country, ratings rise as slope count rises. The USA starts lower and ends lower, from 865 to 1,050. The pattern suggests
+        that resorts with more slopes tend to be rated higher, but it doesn't show that adding slopes would raise a rating. Most resorts
+        are in the 1–5 group (for example, 306 in Austria), while the larger groups have far fewer resorts, so the lines on the
+        right are less reliable.</p>
     </section>
 
     <section>
       <h2>Snowfall vs. elevation</h2>
       <div id="scatter-chart"></div>
       <script>vegaEmbed("#scatter-chart", "vis/scatter_chart.json");</script>
-      <p>Takeaway paragraph here.</p>
+      <p class="instructions">Scroll to zoom, drag to move around, and double-click to reset. Hover over a dot to see the resort's details.</p>
+      <p>This scatter plot has one dot per resort, with annual snowfall on the x-axis and top elevation on the y-axis. Colors show rank
+        groups, splitting the resorts into 4 categories: top 100, 101–500, 501–1,000, and 1,000+. The top 100 resorts
+        sit toward the upper right, with a median snowfall of 500 cm. The 1,000+ group is clustered closely in the bottom left.
+        Overall, resorts with more snow and higher peaks tend to rank better. The groups overlap a lot, though. This graph suggests
+        that elevation and snowfall help explain rank but don't determine it.</p>
     </section>
   </main>
 
