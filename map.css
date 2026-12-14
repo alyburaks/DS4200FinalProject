@@ -1,6 +1,3 @@
-/* Vis 1: regional resort maps. Link this after styles.css on visualizations.html.
-   Selectors start with #map so they win over the older "#map > div" and "#map button" rules. */
-
 #map > .map-controls {
   display: flex;
   flex-wrap: wrap;
@@ -17,7 +14,7 @@
   color: #1d3f6e;
 }
 
-/* Show: All / Top 1000 / Top 500 / Top 100 */
+
 #map .map-filter {
   display: flex;
   align-items: center;
@@ -47,7 +44,6 @@
   color: white;
 }
 
-/* Resort search */
 #map .map-search {
   display: flex;
   flex-wrap: wrap;
@@ -90,8 +86,6 @@
   color: #1d3f6e;
 }
 
-/* Europe on the left (spans both rows); North America and Japan stacked on the right.
-   The grid height follows the screen height so the whole vis fits on one screen. */
 #map > .map-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -110,7 +104,7 @@
   position: relative;
   min-height: 0;
   overflow: hidden;
-  background-color: #e8f1f8;   /* same as the ocean, so any spare space blends in */
+  background-color: #e8f1f8;
   border: 1px solid #c9d6e3;
 }
 
@@ -129,7 +123,6 @@
   pointer-events: none;
 }
 
-/* Maps fill their panel (overrides "#map svg { height: auto }" in styles.css) */
 #map .map-panel svg {
   display: block;
   width: 100%;
@@ -146,7 +139,6 @@
   cursor: pointer;
 }
 
-/* "Hold Ctrl and scroll to zoom" hint */
 #map .map-hint {
   position: absolute;
   top: 50%;
@@ -167,7 +159,6 @@
   opacity: 1;
 }
 
-/* Reset zoom sits at the right end of the control bar */
 #map .map-controls .map-reset {
   margin: 0 0 0 auto;
 }
@@ -181,7 +172,7 @@
   color: #6b7480;
 }
 
-/* Small screens: stack the maps and let each keep its own shape */
+/* fit to screen */
 @media (max-width: 800px) {
   #map > .map-grid {
     grid-template-columns: 1fr;
@@ -194,8 +185,6 @@
   }
 }
 
-/* Keep the color legend small. (styles.css has "#map svg { width: 100%; }" for the maps,
-   which would otherwise stretch the legend across the page.) */
 #map svg.map-legend {
   width: 230px;
   height: auto;
