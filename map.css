@@ -1,0 +1,203 @@
+/* Vis 1: regional resort maps. Link this after styles.css on visualizations.html.
+   Selectors start with #map so they win over the older "#map > div" and "#map button" rules. */
+
+#map > .map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: #1c2530;
+}
+
+#map .map-label {
+  margin-right: 8px;
+  font-weight: 600;
+  color: #1d3f6e;
+}
+
+/* Show: All / Top 1000 / Top 500 / Top 100 */
+#map .map-filter {
+  display: flex;
+  align-items: center;
+}
+
+#map .map-filter button {
+  margin: 0;
+  border: 1px solid #1d3f6e;
+  border-radius: 0;
+  background-color: white;
+  color: #1d3f6e;
+}
+
+#map .map-filter button + button {
+  border-left: none;
+}
+
+#map .map-filter button:first-of-type { border-radius: 2px 0 0 2px; }
+#map .map-filter button:last-of-type  { border-radius: 0 2px 2px 0; }
+
+#map .map-filter button:hover {
+  background-color: #d6e4f1;
+}
+
+#map .map-filter button.active {
+  background-color: #1d3f6e;
+  color: white;
+}
+
+/* Resort search */
+#map .map-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#map .map-search input {
+  width: 220px;
+  padding: 6px 10px;
+  border: 1px solid #9fb3c8;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+#map .map-search button {
+  margin: 0;
+}
+
+#map button.secondary {
+  background-color: white;
+  color: #1d3f6e;
+  border: 1px solid #1d3f6e;
+}
+
+#map button.secondary:hover {
+  background-color: #d6e4f1;
+}
+
+#map .map-search-message {
+  font-size: 0.85rem;
+  color: #6b7480;
+}
+
+#map > .map-title {
+  margin: 10px 0 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1d3f6e;
+}
+
+/* Europe on the left (spans both rows); North America and Japan stacked on the right.
+   The grid height follows the screen height so the whole vis fits on one screen. */
+#map > .map-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  grid-template-areas:
+    "eu na"
+    "eu jp";
+  gap: 10px;
+  height: clamp(400px, calc(100vh - 290px), 760px);
+  margin: 0;
+  font-size: 1rem;
+  color: #1c2530;
+}
+
+#map .map-panel {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #e8f1f8;   /* same as the ocean, so any spare space blends in */
+  border: 1px solid #c9d6e3;
+}
+
+#map .map-panel-eu { grid-area: eu; }
+#map .map-panel-na { grid-area: na; }
+#map .map-panel-jp { grid-area: jp; }
+
+#map .map-panel-title {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  padding: 2px 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  font-weight: 700;
+  color: #1d3f6e;
+  pointer-events: none;
+}
+
+/* Maps fill their panel (overrides "#map svg { height: auto }" in styles.css) */
+#map .map-panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  cursor: grab;
+}
+
+#map .map-panel svg:active {
+  cursor: grabbing;
+}
+
+#map .map-panel circle {
+  cursor: pointer;
+}
+
+/* "Hold Ctrl and scroll to zoom" hint */
+#map .map-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  border-radius: 2px;
+  background-color: rgba(28, 37, 48, 0.8);
+  color: white;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+#map .map-hint.visible {
+  opacity: 1;
+}
+
+/* Reset zoom sits at the right end of the control bar */
+#map .map-controls .map-reset {
+  margin: 0 0 0 auto;
+}
+
+#map > .map-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: #6b7480;
+}
+
+/* Small screens: stack the maps and let each keep its own shape */
+@media (max-width: 800px) {
+  #map > .map-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas: "eu" "na" "jp";
+    height: auto;
+  }
+  #map .map-panel svg {
+    height: auto;
+  }
+}
+
+/* Keep the color legend small. (styles.css has "#map svg { width: 100%; }" for the maps,
+   which would otherwise stretch the legend across the page.) */
+#map svg.map-legend {
+  width: 230px;
+  height: auto;
+  background-color: transparent;
+}

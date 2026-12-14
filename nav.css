@@ -1,0 +1,77 @@
+/* Shared by all three pages. Link this after styles.css. */
+
+/* Page nav: sticks to the top while scrolling */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px 0;
+  background-color: #fafaf8;   /* match body background in styles.css */
+  border-bottom: 3px solid #4f7a52;
+}
+
+.site-nav a {
+  padding: 6px 14px;
+  border-radius: 2px;
+  color: #1d3f6e;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background-color: #d6e4f1;
+  color: #1d3f6e;
+}
+
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="page"]:hover {
+  background-color: #1d3f6e;
+  color: white;
+}
+
+/* The first section already sits under the nav's green line */
+.site-nav + main > section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* Sub-headings on the intro and conclusion pages */
+h3 {
+  margin: 24px 0 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1d3f6e;
+}
+
+/* Previous / next links at the bottom of a page */
+.page-steps {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.page-steps a,
+.page-next a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-steps a:hover,
+.page-next a:hover {
+  text-decoration: underline;
+}
+
+.page-next {
+  margin-top: 24px;
+}
+
+/* Second footer line: course, data source, repo */
+.footer-meta {
+  margin-top: 4px;
+  font-size: 0.95rem;
+}

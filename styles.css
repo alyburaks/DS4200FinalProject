@@ -1,10 +1,10 @@
 body {
   font-family: "Encode Sans Expanded", Arial, sans-serif;
-  background-color: #eaf1f8;
+  background-color: #fafaf8;
   color: #1c2530;
   font-size: 17px;
   line-height: 1.6;
-  max-width: 1000px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -97,4 +97,11 @@ header {
   margin-top: 6px;
   font-size: 0.9rem;
   color: #6b7480;
+}
+
+/* Keep paragraphs and lists at a comfortable reading width on the wider page */
+main p,
+main ul,
+main ol {
+  max-width: 1000px;
 }
