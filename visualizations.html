@@ -64,21 +64,21 @@
 
     <section>
       <h2>Snowfall at the top 15 resorts</h2>
-      <div id="scatter-chart"></div>
-      <script>vegaEmbed("#scatter-chart", "vis/scatter_chart.json");</script>
-      <p class="instructions">Scroll to zoom, drag to move around, and double-click to reset. Hover over a dot to see the resort's details.</p>
+      <div id="snowfall_chart"></div>
+      <script>vegaEmbed("#snowfall_chart", "vis/snowfall_chart.json");</script>
+      <p class="instructions">Hover over a bar to highlight it and see the resort's country, top elevation, and snowfall.</p>
       <p>This bar chart shows annual snowfall in centimeters for the 15 highest-ranked resorts, ordered by world rank and colored by region 
       Most of these resorts sit in the 400–700 cm range per year, with a median of 500 cm. Two of the resorts stand out from the rest. The first 
       is Palisades Tahoe with 1,194 cm, and the second is White Grizzly with 1,200 cm. These are the only two that get far more snow than the rest, 
       and they are ranked #11 and #13. This indicates that a top ranking doesn't depend solely on having the most snow. Snowfall may still help 
-      with rankings, since the median for the top 15 is well above the dataset's median of 200 cm.</p>
+      with rankings, since the median for the top 15 is well above the dataset's median of 200 cm. </p>
     </section>
 
     <section>
       <h2>Snowfall vs. elevation</h2>
-      <div id="factors"></div>
-      <script>vegaEmbed("#factors", "vis/factors.json");</script>
-      <p class="instructions">Click a country in the legend to highlight its line. Hover over a point to see the average rating and number of resorts.</p>
+      <div id="scatter-chart"></div>
+      <script>vegaEmbed("#scatter-chart", "vis/scatter_chart.json");</script>
+      <p class="instructions">Scroll to zoom, drag to move around, and double-click to reset. Hover over a dot to see the resort's details.</p>
       <p>This scatter plot has one dot per resort, with annual snowfall on the x-axis and top elevation on the y-axis. Colors show rank groups, splitting 
         the resorts into 4 categories: top 100, 101–500, 501–1,000, and 1,000+. The top 100 resorts sit toward the upper right, with a median snowfall of 
         500 cm. The 1,000+ group is clustered closely in the bottom left. Overall, resorts with more snow and higher peaks tend to rank better. The groups 
@@ -87,16 +87,16 @@
 
     <section>
       <h2>Ranking by Other Factors</h2>
-      <div id="snowfall_chart"></div>
-      <script>vegaEmbed("#snowfall_chart", "vis/snowfall_chart.json");</script>
-      <p class="instructions">Hover over a bar to highlight it and see the resort's country, top elevation, and snowfall.</p>
+      <div id="factors"></div>
+      <script>vegaEmbed("#factors", "vis/factors.json");</script>
+      <p class="instructions">Click a country in the legend to highlight its line. Hover over a point to see the average rating and number of resorts.</p>
       <p>These scatter plots explore the data by comparing resort ranking by other factors including annual snowfall, top elevation, 
         number of slopes, and number of lifts. This explores whether each of these factors have a positive correlation between the 
         factor, and resort ranking. We found that these four variables correlate pretty cloesly with resort ranking. They all seem
         to increase as resort ranking increases. We color coded each chart so that you can see each region's contribution to the sactter
         plots. In this chart, we have the option to click on a specific region and see only the dots related to that region on each scatter
         plot. Lastly, there is a hover option where when you brush over each dot, you can see more information about the resort the dot
-        represents. </p>
+        represents.</p>
     </section>
 
     <nav class="page-steps" aria-label="Previous and next page">
