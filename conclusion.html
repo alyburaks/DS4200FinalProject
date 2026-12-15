@@ -1,19 +1,4 @@
 <!DOCTYPE html>
-<!--
-  TO DO: Page 3 (Conclusion & Sources)
-  - "66 of the top 100" here vs. "63" on page 2. Peers flagged this ~10 times. Both are correct
-    (63 = Austria, Switzerland, France, Italy; 66 also counts Germany, Spain, Andorra), so say which countries each number includes.
-  - "Elo scores" here vs. "rating" in the charts. Pick one name.
-  - The Germany/USA totals (586 and 482) don't appear in any chart. Show them or explain where they come from.
-  - Strengthen the Palisades Tahoe pick: it's ranked #11, and the snowfall argument conflicts with the finding that
-    snowfall doesn't determine rank. Use the comparison tool, or present a short ranked list instead.
-  - "1st / 2nd / 3rd visualization" references need updating if the chart order changes.
-  - Tighten the conclusion (peers said it was wordy).
-  - Add a limitations / future work part (ticket prices came up the most).
-  - Fill in Sources: dataset, world-atlas (map shapes), D3, Altair / Vega-Lite.
-  - "Compare resorts" (moved here from page 2, saved by vis5_compare.py): add a sentence before it inviting
-    readers to try it, and a short note on how the ranking works. Rename the heading if you like.
--->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -52,7 +37,7 @@
       <h2>Conclusion</h2>
       <p> Our visualizations show a clear divide in where ski resorts are prevalent and where the highest-rated resorts are. 
         Countries like Germany and the USA have the largest total number of locations (586 and 482, respectively), but 
-        Central Europe contains 66 of the top 100 resorts globally, led by Austria (19) and Switzerland (16), while North 
+        Alpine countries contain 63 of the top 100 resorts globally, led by Austria (19) and Switzerland (16), while North 
         America only has 28 (21 in the USA and 7 in Canada). Across major skiing countries, the slope chart shows that average 
         ratings are generally higher for resorts that have more slopes, highlighting that larger trail counts are associated with 
         higher Elo scores. The top-15 bar chart and the scatter plot of snowfall and elevation further show that high snowfall 
@@ -63,7 +48,11 @@
          we find lots of the highest ranked resorts to be clustered around Palisades in Northern California, so this offers good 
          options to explore while in the area. Additonally, in the 2nd visualization, we can see that the USA is home to 21 of the 
          resorts ranked in the top 100 (making it the country with the most resorts in the top 100). Lastly, in the 3rd visualizations, 
-         we can see that out of the 15 ranked resorts, Palisades has the 2nd highest annual snowfall.
+         we can see that out of the 15 ranked resorts, Palisades has the 2nd highest annual snowfall. 
+         
+         <p>However, you may have different priorities than us, so please utilize the resort comparer visualization below to 
+          see which resort is the best fit for you!
+         </p>
       </p>
     </section>
 
@@ -76,7 +65,16 @@
 
     <section>
       <h2>Sources</h2>
-      <!-- Add your sources here -->
+       <li>
+          <strong>Industry statistics:</strong> Gitnux. (n.d.). <em>Skiing industry statistics</em>.
+          Retrieved December 14, 2026, from
+          <a href="https://gitnux.org/skiing-industry-statistics/" target="_blank">https://gitnux.org/skiing-industry-statistics/</a>
+        </li>
+        <li>
+          <strong>Market report:</strong> Mordor Intelligence. (n.d.). <em>Ski resorts market size, share &amp; 2032
+          growth trends report</em>. Retrieved December 14, 2026, from
+          <a href="https://www.mordorintelligence.com/industry-reports/global-ski-resorts-market" target="_blank">https://www.mordorintelligence.com/industry-reports/global-ski-resorts-market</a>
+        </li>
     </section>
 
     <nav class="page-steps" aria-label="Previous page">
